@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c1dus5kctqi5r"]
+
+[ext_resource type="Script" uid="uid://3dwais2suqds" path="res://platfrom.gd" id="1_1cfhm"]
+[ext_resource type="PackedScene" uid="uid://h10pka5jq32a" path="res://addons/Rock by Zsky - UkxWNmiFFj.glb" id="2_856wh"]
+[ext_resource type="PackedScene" uid="uid://bypkdiitism0n" path="res://addons/Satellite by Poly by Google - 1C3zb8Q9USk.glb" id="3_7mi5d"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_54l7u"]
+size = Vector3(3, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h8oc0"]
+size = Vector3(3.2858398, 1.1160889, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h8oc0"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_54l7u"]
+radius = 0.8
+height = 1.6
+
+[sub_resource type="TorusMesh" id="TorusMesh_54l7u"]
+inner_radius = 1.0
+outer_radius = 1.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6201"]
+albedo_color = Color(0.96766573, 0.45043695, 0, 1)
+emission_enabled = true
+emission = Color(0.96862745, 0.4509804, 0, 1)
+emission_energy_multiplier = 2.0
+
+[node name="Platform" type="AnimatableBody3D" unique_id=324658632]
+script = ExtResource("1_1cfhm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=159614171]
+visible = false
+mesh = SubResource("BoxMesh_54l7u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1338267850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18640414, -0.69195557, -0.053303674)
+shape = SubResource("BoxShape3D_h8oc0")
+
+[node name="BlackHoleV" type="Node3D" parent="." unique_id=1667177975]
+visible = false
+
+[node name="core" type="MeshInstance3D" parent="BlackHoleV" unique_id=1380298494]
+material_override = SubResource("StandardMaterial3D_h8oc0")
+mesh = SubResource("SphereMesh_54l7u")
+
+[node name="ring" type="MeshInstance3D" parent="BlackHoleV" unique_id=1997426583]
+mesh = SubResource("TorusMesh_54l7u")
+surface_material_override/0 = SubResource("StandardMaterial3D_x6201")
+
+[node name="AsteroidMesh" parent="." unique_id=27995106 instance=ExtResource("2_856wh")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, -0.8, 0)
+
+[node name="SatelliteMesh" parent="." unique_id=1067052457 instance=ExtResource("3_7mi5d")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, -0.1885376, -1.3, -0.23304671)
+visible = false
